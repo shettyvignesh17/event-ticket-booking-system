@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #2a1638;
+  --color-marigold: #f4a300;
+  --color-paper: #f6f4fa;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+body { @apply bg-paper text-plum font-sans; }
+h1, h2, h3 { @apply font-display; }
+.field { @apply w-full rounded-md border border-plum/25 bg-white px-3 py-2; }
+.btn { @apply cursor-pointer rounded-md bg-plum px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40; }
+.link { @apply cursor-pointer font-semibold underline underline-offset-4; }
+
+/* Ticket stub: a perforated tear line with notches punched out. */
+.stub { position: relative; border-top: 2px dashed #2a163855; }
+.stub::before, .stub::after {
+  content: ""; position: absolute; top: -11px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--color-paper);
+}
+.stub::before { left: -10px; }
+.stub::after { right: -10px; }
